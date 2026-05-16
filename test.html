@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing</title>
+</head>
+<body>
+    <form id="form">
+    <label>Test field: <input type="text" /></label>
+    <br /><br />
+    <button type="submit">Submit form</button>
+    </form>
+    <p id="log"></p>
+<script>
+    const form = document.getElementById("form");
+    const log = document.getElementById("log");
+
+    function logSubmit(event) {
+    log.textContent = `Form Submitted! Timestamp: ${event.timeStamp}`;
+    event.preventDefault();
+    }
+
+    form.addEventListener("submit", logSubmit);
+</script>
+</body>
+</html>

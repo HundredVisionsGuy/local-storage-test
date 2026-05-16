@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/pico.min.css">
+</head>
+<body>
+    <header>
+        <h1>To Do List</h1>
+    </header>
+    <main class="container">
+        <form id="todo">
+            <fieldset>
+                <label>
+                Action
+                <input
+                    id="to_do_input"
+                    placeholder="Add a to-do item"
+                    autocomplete="on"
+                />
+                </label>
+            </fieldset>
+            <h2>My Todo List:</h2>
+            <fieldset id="to-do-list">
+            </fieldset>
+            <button type="submit">Add Item</button>
+        </form>
+    </main>
+    <script src="todo.js"></script>
+</body>
+</html>
