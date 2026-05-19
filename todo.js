@@ -1,10 +1,24 @@
 const form = document.getElementById("todo");
+let todoField = document.getElementById("to-do-list");
 
-if(!localStorage.getItem('todoList')) {
-  populateStorage();
-} else {
-  setList();
-}
+window.addEventListener('load', (event) => {
+  if(!localStorage.getItem('todoList')) {
+    populateStorage();
+  } else {
+    setList();
+  }
+
+  // Add event listeners to buttons
+  const addBtn = document.querySelector("#add-item-btn");
+  addBtn.addEventListener("click", addItem);
+
+  const saveBtn = document.querySelector("#save-list-btn");
+  saveBtn.addEventListener("click", saveList);
+
+  const clearBtn = document.querySelector("#clear-list-btn");
+  clearBtn.addEventListener("click", clearList);
+});
+
 
 function populateStorage() {
   localStorage.setItem('todoList', JSON.stringify([]));
@@ -35,43 +49,53 @@ function setList() {
 
     // add key and closing tags
     _toDoHTML += key;
-    _toDoHTML += Object.keys(element)[0] + "</input></div>";
+    _toDoHTML += "</input></div>";
   });
   
   // append the updated todo list
-  document.getElementById("to-do-list").innerHTML = _toDoHTML;
+  todoField.innerHTML = _toDoHTML;
 }
 
 function clearLocalStorage() {
   localStorage.clear();
 }
 
-function addItemToLocalStorage(item) {
-  const currentList = localStorage.getItem("todoList");
+function saveList(event) {
+  // reset the list and start over
+  localStorage.clear("todoList");
+  populateStorage();
+
   let todoArray = [];
-  if (currentList) {
-    todoArray = JSON.parse(currentList);
-  }
-  else {
-    localStorage.setItem('todoList', JSON.stringify([]));
-  }
-  todoArray.push(
-    {[item]: "unchecked"}
-  );
+
+  // Loop through all to-do-list items 
+  let itemsHTML = todoField.innerHTML;
+  // add to array
+  console.log(itemsHTML);
+
+  // todoArray.push(
+  //   {[item]: "unchecked"}
+  // );
   localStorage.setItem("todoList", JSON.stringify(todoArray));
+  
+  event.preventDefault();
 }
 
-
-form.addEventListener('submit', (event) => {
-    var todoList = document.getElementById('to-do-list');
+function addItem(event) {
     var todo_input = document.getElementById('to_do_input');
     var item = todo_input.value;
+    todo_input.value = "";
 
-    todoList.innerHTML += "<div><input type='checkbox'>" + item + "</label></div>";
+    todoField.innerHTML += "<div><input type='checkbox'>" + item + "</label></div>";
     
-    // add to local storage
-    addItemToLocalStorage(item);
-
-    // prevent form submission from triggering
     event.preventDefault();
-});
+}
+
+function clearList(event) {
+  // Clear local storage
+  clearLocalStorage();
+
+  // remove inputs from todo list
+  todoField.innerHTML = "";
+  
+  event.preventDefault();
+}
