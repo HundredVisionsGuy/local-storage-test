@@ -68,13 +68,13 @@ function saveList(event) {
   let todoArray = [];
 
   // Loop through all to-do-list items 
-  let itemsHTML = todoField.innerHTML;
-  // add to array
-  console.log(itemsHTML);
-
-  // todoArray.push(
-  //   {[item]: "unchecked"}
-  // );
+  let inputs = todoField.querySelectorAll("input");
+  inputs.forEach(input => {
+    let item = input.nextSibling.textContent;
+    let status = input.checked ? "checked": "unchecked";
+    todoArray.push({[item]: status});
+  });
+  
   localStorage.setItem("todoList", JSON.stringify(todoArray));
   
   event.preventDefault();
