@@ -11,10 +11,35 @@ function populateStorage() {
 }
 
 function setList() {
-  /* TODO
-   * Loop through todoList and populate the fieldset 
-   */
-  window.alert("setList engaged");
+  // Pull todo list from local storage
+  var _toDoList = this.localStorage.getItem("todoList");
+
+  // convert from string to Array
+  var _toDos = JSON.parse(_toDoList);
+
+  // Prep HTML
+  var _toDoHTML = "";
+
+  // build the fieldset
+  // loop through all elements in the Array
+  _toDos.forEach(element => {
+    const key = Object.keys(element)[0];
+
+    // add checked attribute if it's checked
+    if (element[key] == "checked") {
+      _toDoHTML += '<div><input type="checkbox" checked>';
+    }
+    else {
+      _toDoHTML += '<div><input type="checkbox">';
+    }
+
+    // add key and closing tags
+    _toDoHTML += key;
+    _toDoHTML += Object.keys(element)[0] + "</input></div>";
+  });
+  
+  // append the updated todo list
+  document.getElementById("to-do-list").innerHTML = _toDoHTML;
 }
 
 function clearLocalStorage() {
